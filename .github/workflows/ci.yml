@@ -1,0 +1,9 @@
+﻿name: Lab 7 CI
+on: [push, pull_request]
+jobs:
+  check-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify repository files
+        run: ls -la && test -f README.md && test -f docs/notes.md
