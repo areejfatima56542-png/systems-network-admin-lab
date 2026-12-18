@@ -1,0 +1,14 @@
+[Unit]
+Description=Agentic AI Application
+After=network.target mysql.service
+
+[Service]
+User=agentapp
+WorkingDirectory=/opt/agentic-ai
+EnvironmentFile=/etc/agentic-ai.env
+ExecStart=/opt/agentic-ai/.venv/bin/gunicorn --workers 1 --timeout 90 --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
